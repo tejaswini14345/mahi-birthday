@@ -45,11 +45,40 @@ function updateMobileChapter(i){
  $('book').dataset.chapter=String(i);
 }
 
+const pocketMedia=matchMedia('(max-width:650px)');
+function buildPocketScene(p,i){
+ const left=document.createElement('template'),right=document.createElement('template');
+ left.innerHTML=p.left();right.innerHTML=p.right();
+ const l=left.content,r=right.content;
+ const markup=(scope,selector)=>scope.querySelector(selector)?.outerHTML||'';
+ const heading=l.querySelector('h2');
+ const title=heading.innerHTML.replace(/<br\s*\/?\s*>/gi,' ');
+ const kicker=l.querySelector('.hand')?.textContent||p.mark;
+ const body=markup(l,'.body-copy'),telugu=markup(l,'.telugu'),note=markup(l,'.note');
+ let visual='',after='';
+ switch(i){
+ case 0: visual=markup(r,'.birthday-portrait');after=markup(r,'.photo-note');break;
+ case 1: visual=markup(r,'.child-collage');after=markup(r,'.photo-note');break;
+ case 2: visual=markup(r,'.birthday-album');break;
+ case 3: visual='<div class="pocket-home">'+markup(l,'.family-mini')+markup(r,'.envelopes')+'</div>';after=markup(r,'.photo-note');break;
+ case 4: visual=markup(r,'.flip-photos');break;
+ case 5: visual=markup(r,'.postcards');after=markup(r,'.photo-note');break;
+ case 6: visual=markup(r,'.cake-stage')+'<div class="pocket-wish-controls">'+markup(l,'#blowAll')+markup(l,'#wishStatus')+'</div>';break;
+ case 7: visual='<div class="pocket-finale">'+markup(r,'.final-photo')+'<div class="pocket-final-letter">'+markup(l,'#openLetter')+markup(l,'.photo-note')+'</div></div>';after=markup(r,'.final-note')+markup(r,'.final-date');break;
+ }
+ return '<div class="scene-heading"><p class="hand scene-kicker">'+kicker+'</p><h2>'+title+'</h2></div><div class="scene-memories">'+visual+'</div><div class="scene-paper">'+body+telugu+note+after+'</div>';
+}
 function renderPage(i){
- index=i;const p=pages[i];$('leftPage').innerHTML=p.left();$('rightPage').innerHTML=p.right();$('pageMark').textContent=p.mark;$('prev').textContent=i===0?'Close book':'Previous page';$('next').textContent=p.next;
+ index=i;const p=pages[i];
+ const mobile=pocketMedia.matches;
+ $('leftPage').hidden=mobile;$('rightPage').hidden=mobile;$('mobileScene').hidden=!mobile;
+ if(mobile){$('leftPage').replaceChildren();$('rightPage').replaceChildren();$('mobileScene').innerHTML=buildPocketScene(p,i)}
+ else{$('mobileScene').replaceChildren();$('leftPage').innerHTML=p.left();$('rightPage').innerHTML=p.right()}
+ $('pageMark').textContent=p.mark;$('prev').textContent=i===0?'Close book':'Previous page';$('next').textContent=p.next;
  updateMobileChapter(i);
  $('reader').scrollIntoView({block:'start',behavior:'instant'});
 }
+pocketMedia.addEventListener('change',()=>{if(opened&&!busy&&!$('popup').open)renderPage(index)});
 function openBook(){
  if(opened)return;opened=true;if(!muteChosen)startMusic();$('opening').classList.add('opening-book');$('openBook').disabled=true;$('readBook').disabled=true;
  openTimer=setTimeout(()=>{$('opening').hidden=true;$('reader').hidden=false;renderPage(0);$('book').classList.add('arrive');burst(120);setTimeout(()=>$('book').classList.remove('arrive'),550)},reduced?0:700);
@@ -63,17 +92,18 @@ function turn(i){
  setTimeout(()=>{el.classList.remove('turning');busy=false;$('next').focus({preventScroll:true})},reduced?20:520)
 }
 $('openBook').addEventListener('click',openBook);$('readBook').addEventListener('click',openBook);$('next').addEventListener('click',()=>turn(index+1));$('prev').addEventListener('click',()=>turn(index-1));
-let swipeStart=null;
+let swipeStart=null,lastSwipe=0;
 $('spread').addEventListener('touchstart',e=>{
- if(!matchMedia('(max-width:650px)').matches||e.touches.length!==1||e.target.closest('button')){swipeStart=null;return}
+ if(!matchMedia('(max-width:650px)').matches||e.touches.length!==1){swipeStart=null;return}
  const t=e.touches[0];swipeStart={x:t.clientX,y:t.clientY};
 },{passive:true});
 $('spread').addEventListener('touchend',e=>{
  if(!swipeStart||$('popup').open){swipeStart=null;return}
  const t=e.changedTouches[0],dx=t.clientX-swipeStart.x,dy=t.clientY-swipeStart.y;swipeStart=null;
- if(Math.abs(dx)>75&&Math.abs(dx)>Math.abs(dy)*1.65)turn(index+(dx<0?1:-1));
+ if(Math.abs(dx)>68&&Math.abs(dx)>Math.abs(dy)*1.65){lastSwipe=Date.now();turn(index+(dx<0?1:-1))}
 },{passive:true});
 $('spread').addEventListener('touchcancel',()=>{swipeStart=null},{passive:true});
+$('spread').addEventListener('click',e=>{if(lastSwipe&&Date.now()-lastSwipe<450){e.stopImmediatePropagation();e.preventDefault()}},true);
 document.addEventListener('keydown',e=>{if(!opened||$('popup').open||['BUTTON','INPUT'].includes(document.activeElement.tagName))return;if(e.key==='ArrowRight')turn(index+1);else if(e.key==='ArrowLeft')turn(index-1)});
 function popup(html){$('popContent').innerHTML=html;$('popup').showModal()}
 $('closePopup').addEventListener('click',()=>$('popup').close());$('popup').addEventListener('click',e=>{if(e.target===$('popup'))$('popup').close()});

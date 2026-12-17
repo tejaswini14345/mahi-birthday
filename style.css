@@ -346,3 +346,158 @@ main{min-height:100svh;position:relative;z-index:2}.music{position:fixed;right:m
 @media(prefers-reduced-motion:reduce){
   .opening .closed-book,.book.arrive,.page-turn.turning,.page-turn.reverse.turning{animation-duration:.001ms!important}
 }
+
+/* Memory scenes: a separate, photo-led mobile experience.
+   The desktop book spread, text and photographs are unchanged. */
+@media(max-width:650px){
+  .night:after{background:radial-gradient(ellipse at 48% 26%,#668c8d31 0%,#102c4400 50%,#04152c8c 100%),linear-gradient(180deg,#0c253e8a,#112c4614 38%,#071a2fc9)}
+  .opening{padding-top:calc(24px + env(safe-area-inset-top,0px));padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+  .opening-kicker{font-size:1.36rem}
+  .opening h1{font-size:clamp(2.9rem,11vw,4.2rem);line-height:1.04}
+  .opening-sub{font-size:.92rem;max-width:292px}
+  .closed-book{width:min(69vw,280px);margin:20px 0 25px}
+  .start-label{width:min(75vw,278px);min-height:48px;font-size:.96rem}
+  .opening-hint{font-size:1.13rem;margin-top:13px}
+
+  /* No oversized navigation panels: a thin story progress line and two
+     circular page-turn arrows leave the whole screen for the memories. */
+  .reader{display:block;perspective:none;min-height:100svh;padding:calc(52px + env(safe-area-inset-top,0px)) 12px calc(71px + env(safe-area-inset-bottom,0px))}
+  .music{top:calc(9px + env(safe-area-inset-top,0px));right:calc(13px + env(safe-area-inset-right,0px));width:38px;height:38px;font-size:1.1rem;box-shadow:none}
+  .mobile-story-header{position:fixed;top:0;left:0;right:0;min-height:0;display:block;padding:calc(18px + env(safe-area-inset-top,0px)) 62px 12px 17px;border:none;box-shadow:none;background:linear-gradient(#112e49e8,#112e4920);backdrop-filter:none}
+  .mobile-story-title{display:none}
+  .mobile-progress{height:3px;gap:4px}
+  .mobile-progress>span{background:#bbc5be31}
+  .mobile-progress>span.past{background:#89b3ad}
+  .mobile-progress>span.current{background:#f7d7a0;box-shadow:0 0 10px #f6e1a380}
+  .book{background:none;border:0;box-shadow:none;padding:0;border-radius:0;max-width:490px;isolation:auto}
+  .book-spread{display:block;background:none;border:0;box-shadow:none;border-radius:0;overflow:visible;min-height:0;position:relative}
+  .book-spread::before,.book-spread::after{display:none}
+  .book-controls{position:fixed;bottom:0;left:0;right:0;z-index:9;display:grid;grid-template-columns:43px minmax(0,1fr) 43px;align-items:center;gap:10px;padding:8px max(20px,env(safe-area-inset-right,0px)) calc(9px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));min-height:0;background:linear-gradient(180deg,#102b4400,#102a44dd 26%,#102940fa 100%);border:none;box-shadow:none;backdrop-filter:none}
+  .book-controls button{width:43px;height:43px;min-height:43px;padding:0;border-radius:50%;font-size:0;gap:0;justify-content:center;box-shadow:0 3px 10px #07162945}
+  .book-controls .prev{background:#173c56dd;border:1px solid #b4c9c37a}
+  .book-controls .next{background:#eed09a;color:#1d3f53;border:1px solid #ffe7b9}
+  .book-controls .prev::before,.book-controls .next::after{font:400 2.1rem/.7 Georgia,serif;display:block;margin:0 0 3px;padding:0}
+  #pageMark{display:block;color:#f5dca7;font:700 1.36rem/1 Caveat,cursive;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;text-align:center;opacity:1}
+  .page-turn,.page-turn.reverse{inset:calc(49px + env(safe-area-inset-top,0px)) 12px calc(61px + env(safe-area-inset-bottom,0px));border-radius:10px;opacity:0}
+  .page-turn.turning,.page-turn.reverse.turning{animation:pocketMemoryTransition .48s ease-in-out both}
+  .book.arrive{animation:pocketArrive .5s ease-out both}
+
+  /* The visual memory is above the note, never under a long wall of text. */
+  .mobile-scene{display:flex;flex-direction:column;gap:14px;position:relative;color:#fff4dc;min-width:0;padding:0 2px 2px}
+  .scene-heading{text-align:center;position:relative;max-width:420px;margin:0 auto;padding:0 9px}
+  .scene-heading .scene-kicker{display:block;font:700 1.28rem/1.08 Caveat,cursive;color:#e9c987;margin:0 0 6px;transform:rotate(-2deg)}
+  .scene-heading h2{font:700 clamp(2.04rem,9.1vw,2.85rem)/1.02 Fraunces,Georgia,serif;letter-spacing:-.054em;color:#fff2d5;text-shadow:0 4px 15px #081e3290;text-wrap:balance;margin:0}
+  .scene-heading h2 em{font-style:normal;color:#b8d8ce}
+  .scene-heading:after{content:'';display:block;width:45px;height:1px;margin:10px auto 0;background:linear-gradient(90deg,transparent,#f4d693,transparent)}
+  .scene-memories{position:relative;isolation:isolate;padding:3px 7px 2px;min-width:0}
+  .scene-memories:before{content:'';position:absolute;inset:-12px 5px;background:radial-gradient(ellipse at 50% 50%,#d9bf7940,#9fc5b11a 42%,transparent 70%);z-index:-1;pointer-events:none}
+  .scene-paper{position:relative;z-index:1;max-width:480px;margin:0 auto;width:100%;padding:17px 18px 15px;border-radius:6px 10px 7px 6px;background-color:#fff8e7;background-image:radial-gradient(#9c835124 .55px,transparent .75px),linear-gradient(105deg,#e9d9b330,transparent 13%,transparent 89%,#dbca9b26);background-size:6px 6px,auto;border:1px solid #dcc59d;box-shadow:0 4px 0 -2px #d8c49c,0 8px 0 -4px #907e5f,0 9px 25px #06192d76;color:#3c5967}
+  .scene-paper:before{content:'';position:absolute;top:-7px;right:18px;width:44px;height:15px;background:repeating-linear-gradient(135deg,#c6d3adbc 0 6px,#ede1a8b8 6px 12px);transform:rotate(5deg);pointer-events:none}
+  .scene-paper .body-copy{font-size:.91rem;line-height:1.49;max-width:none;color:#354f5b}
+  .scene-paper .telugu{font-size:.89rem;line-height:1.55;margin:8px 0 0;color:#537e7d}
+  .scene-paper .note{font:700 1.23rem/1.08 Caveat,cursive;color:#5a8589;display:block;border:0;padding:0;margin:9px 0 0;transform:rotate(-1deg)}
+  .scene-paper .photo-note{font:700 1.07rem/1.1 Caveat,cursive;color:#81968e;text-align:left;margin:7px 0 0}
+  .scene-paper .final-note{font-size:1.33rem!important;line-height:1.1;margin-top:10px;color:#60878b;text-align:left}
+  .scene-paper .final-date{font-size:.69rem;text-align:left;margin-top:6px;color:#917345}
+
+  /* Photo frames are compact and independently proportioned; no faces
+     are cropped by the frames and every photo still opens at full size. */
+  .mobile-scene .polaroid{padding:5px 5px 4px;border-radius:2px;box-shadow:0 5px 11px #07182b91;transform:rotate(-2deg);background:#fffdf4;min-width:0}
+  .mobile-scene .polaroid:after{width:36%;height:13px;top:-5px;background:repeating-linear-gradient(135deg,#b7ccafbd 0 5px,#ead9a5c4 5px 10px)}
+  .mobile-scene .photo-window{width:100%;position:relative;height:100%;min-height:0;flex:1;overflow:hidden;aspect-ratio:auto;background:#eee8d9;border:0}
+  .mobile-scene .photo-window img{object-fit:contain;object-position:center;position:absolute;inset:0;width:100%;height:100%}
+  .mobile-scene .photo-caption{font:700 1.03rem/1.05 Caveat,cursive;color:#547985;padding:5px 1px 1px;flex:none;letter-spacing:-.01em}
+  .mobile-scene .polaroid:active,.mobile-scene .polaroid:focus-visible{transform:scale(.98)}
+  .mobile-scene .birthday-portrait{display:grid;grid-template-columns:minmax(0,1.38fr) minmax(0,.88fr);gap:11px;margin:0 auto;align-items:end;width:100%;max-width:345px;position:relative}
+  .mobile-scene .birthday-portrait .hero-photo{height:clamp(175px,56vw,252px);transform:rotate(-4deg);z-index:1;margin:0}
+  .mobile-scene .birthday-portrait .baby-mini{height:clamp(135px,43vw,192px);transform:rotate(5deg);margin:0 0 9px}
+  .mobile-scene .birthday-portrait .age-badge{display:flex;position:absolute;z-index:3;right:8px;top:2px;bottom:auto;width:55px;height:55px;font:700 1.65rem/.9 Fraunces,Georgia,serif;outline-offset:-5px;color:#436471;background:#f5d58f;transform:rotate(9deg)}
+  .mobile-scene .birthday-portrait .age-badge span{font:700 .69rem/1 Caveat,cursive}
+  .mobile-scene .baby-mini .photo-caption{font-size:.94rem}
+  .mobile-scene .child-collage,.mobile-scene .postcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;width:100%;max-width:350px;align-items:start;margin:0 auto;padding:1px 5px}
+  .mobile-scene .child-collage .polaroid,.mobile-scene .postcards .polaroid{display:flex;height:clamp(100px,32vw,147px);width:100%;position:relative;inset:auto;aspect-ratio:auto;margin:0;transform:rotate(-2deg)}
+  .mobile-scene .child-collage .polaroid:nth-child(even),.mobile-scene .postcards .polaroid:nth-child(even){transform:rotate(2.5deg);margin-top:3px}
+  .mobile-scene .child-collage .photo-caption,.mobile-scene .postcards .photo-caption{font-size:.98rem}
+  .mobile-scene .birthday-album{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.86fr);grid-template-rows:repeat(2,clamp(88px,30vw,129px));gap:10px 11px;max-width:350px;width:100%;margin:0 auto;padding:0 3px}
+  .mobile-scene .birthday-album .polaroid{width:100%;height:100%;min-height:0;margin:0;aspect-ratio:auto;transform:rotate(-2deg)}
+  .mobile-scene .birthday-album .old-bday{grid-row:1;grid-column:1}
+  .mobile-scene .birthday-album .new-bday{grid-row:2;grid-column:1;transform:rotate(2deg)}
+  .mobile-scene .birthday-album .last-bday{grid-row:1/3;grid-column:2;align-self:stretch;transform:rotate(3deg)}
+  .mobile-scene .birthday-album .photo-caption{font-size:.97rem}
+  
+  /* Family chapter: the three names are the very first things you see. */
+  .pocket-home{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.2fr);align-items:center;gap:13px;max-width:365px;margin:0 auto;padding:2px}
+  .mobile-scene .family-mini{width:100%;max-width:none;height:clamp(170px,52vw,222px);margin:0;transform:rotate(-3deg)}
+  .mobile-scene .envelopes{display:flex;flex-direction:column;gap:8px;margin:0;padding:0}
+  .mobile-scene .envelope-button{display:flex;align-items:center;gap:7px;min-height:59px;padding:5px 6px;background:linear-gradient(125deg,#f9edcf,#e9d7b2);border:1px solid #e7c68d;color:#315568;border-radius:7px;box-shadow:0 3px 10px #07182b65;text-align:left}
+  .mobile-scene .envelope{width:42px;max-width:42px;aspect-ratio:1.18;flex:none}
+  .mobile-scene .envelope-paper{border-width:2px}
+  .mobile-scene .envelope>b{width:17px;height:17px;font-size:.85rem;border-width:1px}
+  .mobile-scene .envelope-label{gap:2px;flex:1;min-width:0}
+  .mobile-scene .envelope-label strong{font:700 1.56rem/.96 Caveat,cursive;color:#416e76;white-space:nowrap;transform:none}
+  .mobile-scene .envelope-label small{font-size:.65rem;line-height:1.1;color:#5c676d}
+  .mobile-scene .envelope-label>span{font-size:.64rem;line-height:1.12;color:#678180}
+  .mobile-scene .envelope-button.read{background:linear-gradient(125deg,#e5eddb,#bdcfba)}
+  
+  .mobile-scene .flip-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:0 auto;max-width:367px;width:100%;align-items:center;padding:2px}
+  .mobile-scene .flip-photo,.mobile-scene .flip-photo:nth-child(3){height:clamp(125px,43vw,190px);width:100%;max-width:none;grid-column:auto;transform:rotate(-3deg)}
+  .mobile-scene .flip-photo:nth-child(2){transform:rotate(3deg);margin-top:17px}
+  .mobile-scene .flip-photo:nth-child(3){transform:rotate(-2deg)}
+  .mobile-scene .flip-back,.mobile-scene .flip-front{border-width:4px;box-shadow:0 5px 12px #06192d80}
+  .mobile-scene .flip-back{padding:4px;background-image:radial-gradient(#e7efcb 1px,transparent 1.5px),linear-gradient(135deg,#8eb9c5,#afcdb6);background-size:13px 13px,auto}
+  .mobile-scene .flip-back>b{font-size:2.6rem;margin:0 0 8px}
+  .mobile-scene .flip-back>span{font:700 1.16rem/1 Caveat,cursive}
+  .mobile-scene .flip-front>span{font:700 .94rem/1 Caveat,cursive}
+  
+  .mobile-scene .cake-stage{min-height:0;position:relative;padding:0;margin:0 auto;width:100%;max-width:300px;color:#f4d8a1}
+  .mobile-scene .cake{width:min(66%,200px);margin:4px auto 0;filter:drop-shadow(0 7px 11px #05182d90)}
+  .mobile-scene .candles{height:75px}
+  .mobile-scene .candle{font-size:3.9rem}
+  .mobile-scene .cake-top{height:35px}
+  .mobile-scene .cake-middle{height:73px;margin-top:-18px}
+  .mobile-scene .cake-base{height:35px}
+  .mobile-scene .cake-plate{height:18px}
+  .mobile-scene .cake-stage>.hand{font-size:1.6rem;margin-top:13px;color:#ffdfa0}
+  .pocket-wish-controls{text-align:center}
+  .pocket-wish-controls .inline-btn{display:inline-block;width:auto;min-height:42px;margin:9px auto 0;padding:8px 20px;background:#f3d59a;font-size:.85rem}
+  .pocket-wish-controls .wish-status{font-size:.79rem;color:#d8e9e3;text-shadow:0 2px 5px #142643;margin:7px 0 0;min-height:0;line-height:1.3}
+  .pocket-finale{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1fr);align-items:center;gap:14px;max-width:355px;margin:auto}
+  .mobile-scene .final-photo{width:100%;max-width:none;margin:0}
+  .mobile-scene .final-hero{height:clamp(165px,51vw,220px);transform:rotate(-3deg)}
+  .pocket-final-letter{text-align:center}
+  .mobile-scene .final-envelope{width:100%;max-width:170px;height:102px;margin:0 auto;transform:rotate(3deg);box-shadow:0 8px 16px #071b2fa8}
+  .mobile-scene .final-envelope .hand{font-size:1.35rem}
+  .pocket-final-letter .photo-note{font:700 1.17rem/1.12 Caveat,cursive;color:#f7d8a2;margin:13px 0 0}
+  .mobile-scene .doodle{display:none}
+
+  .popup{padding:18px 14px 20px}
+  .family-pics .family-feature img{height:clamp(160px,54vw,270px)}
+  .family-pics .family-feature figcaption{font-size:1.1rem}
+  .family-thumb{height:54px}
+  .family-popup{gap:14px}
+  .family-popup h2,.letter-paper h2{font-size:2.3rem;margin:4px 0 12px}
+  .family-popup p,.letter-paper p{font-size:.94rem;line-height:1.5}
+  .family-popup .telugu,.letter-paper .telugu{font-size:.91rem}
+}
+@media(max-width:365px){
+  .reader{padding-left:8px;padding-right:8px;padding-top:calc(47px + env(safe-area-inset-top,0px))}
+  .mobile-scene{gap:11px}
+  .scene-heading h2{font-size:2rem}
+  .scene-heading .scene-kicker{font-size:1.18rem}
+  .scene-paper{padding:13px 14px 12px}
+  .scene-paper .body-copy{font-size:.87rem}
+  .pocket-home{gap:8px;grid-template-columns:minmax(0,.87fr) minmax(0,1.18fr)}
+  .mobile-scene .envelope-button{gap:5px;padding:4px 5px;min-height:52px}
+  .mobile-scene .envelope{width:37px;max-width:37px}
+  .mobile-scene .envelope-label strong{font-size:1.37rem}
+}
+@media(max-width:650px) and (max-height:690px){
+  .mobile-scene{gap:10px}
+  .scene-heading h2{font-size:2rem}
+  .scene-heading:after{margin-top:7px}
+  .scene-paper{padding-top:13px;padding-bottom:12px}
+  .mobile-scene .child-collage .polaroid,.mobile-scene .postcards .polaroid{height:clamp(97px,29vw,126px)}
+  .mobile-scene .birthday-album{grid-template-rows:repeat(2,clamp(86px,27vw,110px))}
+}
+@keyframes pocketMemoryTransition{0%{opacity:0;transform:translateX(4%)}37%{opacity:.95;transform:translateX(0)}100%{opacity:0;transform:translateX(-6%)}}
+@media(prefers-reduced-motion:reduce){.page-turn.turning,.page-turn.reverse.turning{animation-duration:.001ms!important}}
