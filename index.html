@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#122b46"><meta name="robots" content="noindex,nofollow">
 <title>Once upon a Mahi</title><meta name="description" content="A little birthday storybook for Mahi, filled with memories, family, and a few surprises.">
-<link rel="stylesheet" href="style.css"><link rel="preload" href="fonts/Fraunces_700Bold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css?v=mobile2"><link rel="preload" href="fonts/Fraunces_700Bold.ttf" as="font" type="font/ttf" crossorigin>
 </head>
 <body>
 <div class="night" aria-hidden="true"></div><div class="sky-stars" id="stars" aria-hidden="true"></div>
@@ -33,6 +33,10 @@
   <p class="opening-hint">Tap the cover to begin</p>
 </section>
 <section class="reader" id="reader" hidden aria-label="Mahi's birthday story">
+  <header class="mobile-story-header">
+    <div class="mobile-story-title"><span class="mobile-chapter-name" id="mobileChapter">A birthday wish</span><span class="mobile-chapter-count" id="mobileCount">1 / 8</span></div>
+    <div class="mobile-progress" id="mobileProgress" role="progressbar" aria-label="Storybook progress" aria-valuemin="1" aria-valuemax="8" aria-valuenow="1"></div>
+  </header>
   <article class="book" id="book">
     <div class="book-spread" id="spread">
       <section class="paper page-left" id="leftPage"></section>
@@ -52,5 +56,5 @@
  <div id="popContent"></div>
 </dialog>
 <canvas id="confetti" aria-hidden="true"></canvas>
-<script src="app.js"></script>
+<script src="app.js?v=mobile2"></script>
 </body></html>

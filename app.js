@@ -33,8 +33,21 @@ const letter=`<div class="letter-paper"><span class="hand gold">A little birthda
 
 
 let index=0,busy=false,opened=false,openTimer;
+const mobileProgress=$('mobileProgress');
+pages.forEach(()=>mobileProgress.append(document.createElement('span')));
+mobileProgress.setAttribute('aria-valuemax',pages.length);
+function updateMobileChapter(i){
+ $('mobileChapter').textContent=pages[i].mark;
+ $('mobileCount').textContent=(i+1)+' / '+pages.length;
+ mobileProgress.setAttribute('aria-valuenow',i+1);
+ mobileProgress.setAttribute('aria-valuetext',pages[i].mark+', chapter '+(i+1)+' of '+pages.length);
+ Array.from(mobileProgress.children).forEach((segment,n)=>segment.className=n<i?'past':n===i?'current':'');
+ $('book').dataset.chapter=String(i);
+}
+
 function renderPage(i){
  index=i;const p=pages[i];$('leftPage').innerHTML=p.left();$('rightPage').innerHTML=p.right();$('pageMark').textContent=p.mark;$('prev').textContent=i===0?'Close book':'Previous page';$('next').textContent=p.next;
+ updateMobileChapter(i);
  $('reader').scrollIntoView({block:'start',behavior:'instant'});
 }
 function openBook(){
@@ -50,6 +63,17 @@ function turn(i){
  setTimeout(()=>{el.classList.remove('turning');busy=false;$('next').focus({preventScroll:true})},reduced?20:520)
 }
 $('openBook').addEventListener('click',openBook);$('readBook').addEventListener('click',openBook);$('next').addEventListener('click',()=>turn(index+1));$('prev').addEventListener('click',()=>turn(index-1));
+let swipeStart=null;
+$('spread').addEventListener('touchstart',e=>{
+ if(!matchMedia('(max-width:650px)').matches||e.touches.length!==1||e.target.closest('button')){swipeStart=null;return}
+ const t=e.touches[0];swipeStart={x:t.clientX,y:t.clientY};
+},{passive:true});
+$('spread').addEventListener('touchend',e=>{
+ if(!swipeStart||$('popup').open){swipeStart=null;return}
+ const t=e.changedTouches[0],dx=t.clientX-swipeStart.x,dy=t.clientY-swipeStart.y;swipeStart=null;
+ if(Math.abs(dx)>75&&Math.abs(dx)>Math.abs(dy)*1.65)turn(index+(dx<0?1:-1));
+},{passive:true});
+$('spread').addEventListener('touchcancel',()=>{swipeStart=null},{passive:true});
 document.addEventListener('keydown',e=>{if(!opened||$('popup').open||['BUTTON','INPUT'].includes(document.activeElement.tagName))return;if(e.key==='ArrowRight')turn(index+1);else if(e.key==='ArrowLeft')turn(index-1)});
 function popup(html){$('popContent').innerHTML=html;$('popup').showModal()}
 $('closePopup').addEventListener('click',()=>$('popup').close());$('popup').addEventListener('click',e=>{if(e.target===$('popup'))$('popup').close()});
