@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#122b46"><meta name="robots" content="noindex,nofollow">
+<title>Once upon a Mahi</title><meta name="description" content="A little birthday storybook for Mahi, filled with memories, family, and a few surprises.">
+<link rel="stylesheet" href="style.css"><link rel="preload" href="fonts/Fraunces_700Bold.ttf" as="font" type="font/ttf" crossorigin>
+</head>
+<body>
+<div class="night" aria-hidden="true"></div><div class="sky-stars" id="stars" aria-hidden="true"></div>
+<button class="music" id="music" aria-label="Turn music on" aria-pressed="false" title="Music">♫</button>
+<audio id="backgroundMusic" src="assets/chinni-chinni-asha-loop.m4a" preload="metadata" loop></audio>
+<main>
+<section id="opening" class="opening" aria-labelledby="opening-heading">
+  <p class="opening-kicker">A little book for a very special day</p>
+  <h1 id="opening-heading">Hey, Mahi! <span>✧</span></h1>
+  <p class="opening-sub">For the little boy you were, and the wonderful person you’ve become.</p>
+  <button class="closed-book" id="openBook" aria-label="Open Mahi's birthday storybook">
+    <span class="book-pages" aria-hidden="true"></span>
+    <span class="book-front">
+      <span class="cover-border"></span>
+      <span class="foil top-foil">✦　✧　✦</span>
+      <span class="book-small">ONCE UPON A</span>
+      <span class="book-name">Mahi</span>
+      <span class="cover-portrait"><img src="assets/baby.webp" alt="Mahi as a little boy"></span>
+      <span class="cover-flourish">✧ <b>27</b> ✧</span>
+      <span class="book-date">28 December 1999</span>
+      <span class="book-caption">A story still being written</span>
+      <span class="ribbon-bookmark"></span>
+    </span>
+  </button>
+  <button id="readBook" class="start-label">Open your storybook <span>✦</span></button>
+  <p class="opening-hint">Tap the cover to begin</p>
+</section>
+<section class="reader" id="reader" hidden aria-label="Mahi's birthday story">
+  <article class="book" id="book">
+    <div class="book-spread" id="spread">
+      <section class="paper page-left" id="leftPage"></section>
+      <section class="paper page-right" id="rightPage"></section>
+    </div>
+    <div class="page-turn" id="pageTurn" aria-hidden="true"></div>
+    <div class="book-controls">
+      <button id="prev" class="prev">Previous page</button>
+      <span id="pageMark" aria-live="polite"></span>
+      <button id="next" class="next">Turn the page</button>
+    </div>
+  </article>
+</section>
+</main>
+<dialog id="popup" class="popup" aria-labelledby="popTitle">
+ <button class="close" id="closePopup" aria-label="Close memory">×</button>
+ <div id="popContent"></div>
+</dialog>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<script src="app.js"></script>
+</body></html>
