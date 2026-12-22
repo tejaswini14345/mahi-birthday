@@ -1,0 +1,101 @@
+/* A light, playful birthday-card palette: blue skies, daffodil yellow & rosy pink. */
+:root{--wine:#22496c;--rose:#d36f8d;--ink:#28364b;--paper:#fefcf7;--cream:#fffdf7;--display:'DM Sans',system-ui,sans-serif;--hand:'Caveat','Segoe Print','Comic Sans MS',cursive}
+html,body{background:#fffaf4;color:var(--ink)}
+body{background-image:radial-gradient(#efc6d890 .9px,transparent .9px);background-size:20px 20px}
+body.cover-state{background:#e3f1fb;background-image:radial-gradient(circle at 12% 7%,#fff8dc 0,transparent 32%),radial-gradient(circle at 91% 88%,#ffdce5 0,transparent 34%),radial-gradient(#ffffffc9 1.4px,transparent 1.4px);background-size:auto,auto,23px 23px;color:var(--ink)}
+body.film-state{background:#f1eafa;background-image:radial-gradient(#dfcce9 1px,transparent 1px);background-size:20px 20px;color:var(--ink)}
+.paper-grain{opacity:0}
+.ribbon,.cover-state .ribbon,.film-state .ribbon{color:#3d617c}
+.ribbon-title{color:#315578;font-size:25px}
+.ribbon .quiet{background:#fffefa;border-color:#9ebcd2;color:#3c607c;opacity:1}
+.story-scene h2{color:#315578;letter-spacing:-.05em;line-height:1.08;font-weight:750}
+.story-scene h2 em{color:#d05f84}
+.story-scene .handwritten,.small-script{color:#be557c}
+.story-writing p,.story-heading p{color:#374459}
+.story-btn,.cover-state .story-btn,.film-state .story-btn{background:#f8d46e;color:#344860;border:1.5px solid #c7a443;border-radius:25px;padding:14px 25px;box-shadow:0 4px 0 #d7a96755;font-weight:750}
+.story-btn:hover,.cover-state .story-btn:hover,.film-state .story-btn:hover{background:#ffe194;color:#293f58}
+.back,.film-state .back{border-color:#adc5d6;color:#466b8a;background:#fffefa}
+.cover-stage{border:2px solid #fffdf8;border-radius:38px;margin:8px 0 2px;min-height:calc(100svh - 109px);background:linear-gradient(135deg,#fffffff0,#ffffff70 65%,#fff8e0a0);box-shadow:0 14px 40px #73a3ca23,inset 0 0 0 1px #afcbe0;overflow:hidden;padding:34px 25px 35px}
+.cover-stage:before{content:"";position:absolute;inset:12px;border:2px dashed #a8c8de90;border-radius:28px;pointer-events:none}
+.gift-wrap{max-width:540px}
+.dated{color:#4a6b8b;background:#fff5c8;border:1px solid #e1c678;border-radius:22px;padding:7px 16px;letter-spacing:.12em;margin-bottom:19px;font-size:12px}
+.gift-wrap h1{font-family:var(--display);font-weight:800;font-size:clamp(3.25rem,6.7vw,5.8rem);line-height:1.0;letter-spacing:-.065em;color:#315578;text-shadow:none}
+.gift-wrap h1 i{font-family:var(--hand);font-weight:700;font-style:normal;color:#d36c8e;font-size:1.18em;letter-spacing:-.035em;line-height:.84}
+.intro-line{color:#b65479;margin:15px 0 13px}
+.private-note{color:#527a9b;font-size:19px}
+.cover-snoopy{position:absolute;left:1%;top:50%;width:clamp(170px,29vw,340px);transform:translateY(-42%) rotate(-8deg);z-index:2;filter:drop-shadow(0 7px 5px #6897c32b);pointer-events:none}
+.cover-snoopy img{display:block;width:100%;height:auto;object-fit:contain}
+.photo-peek{background:#fffef9;border:1px solid #b3c6d7;padding:9px 9px 42px;box-shadow:3px 9px 18px #4a6c912b;border-radius:6px;width:clamp(160px,23vw,267px)}
+.photo-peek img{filter:none;border-radius:3px;object-position:center 55%;aspect-ratio:1/1.22}
+.peek-two{right:4%;bottom:19%;transform:rotate(10deg)}
+.photo-peek:after{content:none}
+.peek-caption{position:absolute;bottom:10px;left:0;right:0;text-align:center;color:#c35c83;font:700 20px/1 var(--hand)}
+.tiny-star{color:#e8b747}
+.star-left{top:12%;left:16%}.star-right{right:15%;top:15%}
+.cover-doodle{position:absolute;pointer-events:none;font:700 55px var(--hand);color:#db95b0;transform:rotate(-15deg)}
+.doodle-heart{left:7%;bottom:18%}.doodle-spark{top:37%;right:4%;color:#edc754;font-size:42px}
+.gift-envelope{filter:drop-shadow(0 8px 8px #8dafc349)}
+.letter-peek{background:#fffdf8;border:1px solid #d4b2d1;color:#416589;box-shadow:0 3px 10px #cdaac13d;border-radius:4px}
+.env-base{background:#f6bfd4;border-color:#cd8aa7}
+.env-fold{background:#eaa6c1;border-color:#cc89a9}
+.wax{background:radial-gradient(circle at 35% 30%,#fae394,#edbd50);border-color:#cba446;color:#835c21;box-shadow:inset 0 0 0 3px #f9db88,2px 3px 5px #a77a5744}
+.date-stamp{background:#d9ecfc;border:1px solid #9cbfd9;color:#416387;box-shadow:3px 4px #c9dfee;border-radius:11px}
+.snapshot,.postcard{background:#fffefa;border-color:#dbc3d4;box-shadow:3px 8px 14px #607f9c20;border-radius:5px}
+.snapshot figcaption,.postcard span,.lead-note{color:#a94e75}
+.little-doodle{color:#de83a9}
+.full-frame{border-color:#fffefa;box-shadow:0 10px 24px #82a8ce40;border-radius:170px 170px 16px 16px}
+.photo-note{background:linear-gradient(transparent,#20364b9c 35%,#20364bc5);color:#fffaf4}
+.strip-photo{background:#879fbe;border-color:#879fbe;box-shadow:4px 9px 15px #78a3c950;border-radius:5px}
+.strip-photo:before,.strip-photo:after{background:repeating-linear-gradient(transparent 0 12px,#fff9ed 12px 20px,transparent 20px 27px)}
+.strip-photo figcaption{color:#fff}
+.burst-sticker{background:#ffda72;color:#6b566c}
+.small-reveal{background:#fce5ef;border-color:#d790ae;color:#a14e73;border-radius:20px}
+.camera-table{background:#e0edf9;background-image:radial-gradient(#fff9 1px,transparent 1px);background-size:15px 15px;border:1px solid #b8d2e5;border-radius:24px;box-shadow:4px 5px #c9deef}
+.camera-copy h3{color:#315578}.camera-copy p{color:#49657d}
+.camera-body{background:linear-gradient(110deg,#fffcf5,#fff8ec);border-color:#8199b0;box-shadow:0 6px #91aac2}
+.camera-stripe{background:#e9a7c2;box-shadow:inset 0 4px #d687aa}
+.camera-flash{background:#fff3b4;border-color:#7894b0}
+.shutter{background:#f6d46a;color:#755628;border-color:#ceaa44;box-shadow:0 3px #c2a347}
+.camera-brand{color:#69465e}.photo-slot{background:#5c7290}.camera-print{background:#fffefa;border-color:#d5c6d2}.camera-print span{color:#bc567c}
+.print-controls{color:#42698b}
+.party .party-card{background:#32475f;color:#fff8ed;border-color:#88aac6;border-radius:26px;box-shadow:6px 6px #bbd5e9}
+.party .party-card.lights{background:radial-gradient(ellipse at 50% 42%,#fffdf4,#fff1c4 57%,#dceefa);color:#315578;border-color:#a5c5df}
+.party .party-card .main-btn{background:#f9d577;color:#344860;border:1px solid #c7a443;box-shadow:3px 4px #cfae5470}
+.party .small-btn{background:#ffedf3;color:#a44a70;border-color:#e0a3be;border-radius:20px;box-shadow:1px 2px #e5b8cb}
+.snoopy-mascot{height:150px;width:140px;left:calc(50% - 268px);bottom:15px;z-index:5}
+.snoopy-mascot img{width:100%;height:100%;object-fit:contain}
+.cake-tier{background:#f1b9d0;box-shadow:inset -10px 0 #dda0be;border-color:#be8ba5}
+.cake-top{background:#fff9e0;border-color:#bd92a6}
+.cake-text,.cake-number{color:#9a507a}
+.film .story-heading h2{color:#315578}.film .story-heading p{color:#4e5a74}.film .small-script,.film .film-note{color:#a44c83}
+.camcorder{border:2px solid #ad98c3;background:linear-gradient(130deg,#e0cdeb,#cfb4e1);box-shadow:0 10px 22px #9d80bc32,inset 0 0 0 5px #d5bce5;border-radius:21px}
+.cam-controls,.cam-bottom,.cam-light{color:#60466f}
+.cam-screen{border-color:#786389}
+.cam-replay{background:#ffeff7;border-color:#caa6d1;color:#7e427a}
+.love-letter{background:#fffefa;background-image:repeating-linear-gradient(transparent 0 30px,#eac5db66 31px 32px);border-color:#dfc4d4;box-shadow:4px 8px 20px #b69cbd2c;border-radius:11px;color:#39485e}
+.love-letter:before{background:#f4c5dbb0}
+.letter-date,.love-letter h3{color:#ac527a}
+.hug-heart{color:#d875a0;filter:drop-shadow(0 5px 0 #f5c6d8)}
+.memory-dialog{background:#fffdf8;border-color:#b5cfe1}
+@media(max-width:800px){
+ .ribbon-title{font-size:21px}
+ .cover-stage{margin:5px 0;min-height:calc(100svh - 92px);padding:25px 12px 194px;border-radius:24px}
+ .cover-stage:before{inset:8px;border-radius:17px}
+ .gift-wrap h1{font-size:clamp(3rem,11.5vw,4.8rem)}
+ .dated{font-size:11px;margin-bottom:20px;padding:6px 13px}
+ .private-note{font-size:17px}
+ .cover-snoopy{width:clamp(136px,42vw,192px);top:auto;bottom:7px;left:4%;transform:rotate(-7deg)}
+ .peek-two{width:clamp(98px,30vw,140px);right:9%;bottom:20px;padding:6px 6px 27px}
+ .peek-caption{font-size:13px;bottom:7px}
+ .star-left{top:6%;left:8%;font-size:27px}.star-right{top:15%;right:8%;font-size:29px}
+ .doodle-heart{left:4%;bottom:27%;font-size:27px}.doodle-spark{right:5%;top:49%;font-size:23px}
+ .snoopy-mascot{left:0;bottom:10px;scale:.68;transform-origin:bottom left}
+ .story-btn,.cover-state .story-btn,.film-state .story-btn{padding:12px 19px}
+}
+@media(max-width:350px){.cover-stage{padding-bottom:157px}.cover-snoopy{width:126px}.peek-two{width:90px}.gift-wrap h1{font-size:2.75rem}.snoopy-mascot{scale:.5}}
+.cover-snoopy{mix-blend-mode:multiply}
+.cover-snoopy img{border-radius:50%;clip-path:ellipse(48% 48%)}
+.snoopy-mascot img{border-radius:50%;background:#fffefa;clip-path:ellipse(48% 48%)}
+.party-card.lights .snoopy-mascot{mix-blend-mode:multiply}
+.opening-one{width:64%;top:2%;right:1%}.opening-two{width:41%;bottom:-2%;left:0}.opening-one figcaption{text-align:right;padding-right:12px}
+@media(max-width:800px){.opening-one{width:62%;top:1%;right:0}.opening-two{width:42%;bottom:0}.little-doodle{font-size:52px}}
